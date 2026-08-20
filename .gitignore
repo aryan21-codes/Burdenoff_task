@@ -1,0 +1,32 @@
+# Dependencies
+node_modules/
+bun.lockb
+bun.lock
+
+# Build & Dist
+dist/
+build/
+.cache/
+
+# Environment Variables
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Prisma generated & SQLite test databases if any
+*.sqlite
+*.sqlite-journal
+*.db
+
+# IDE & OS files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
