@@ -1,0 +1,127 @@
+"""
+Represents a folder containing bookmarks.
+"""
+type Folder {
+  id: ID!
+  name: String!
+  createdAt: String!
+  updatedAt: String!
+  bookmarks: [Bookmark!]!
+}
+
+"""
+Represents an individual bookmark item.
+"""
+type Bookmark {
+  id: ID!
+  title: String!
+  url: String!
+  tags: [String!]!
+  folderId: ID!
+  folder: Folder!
+  createdAt: String!
+  updatedAt: String!
+}
+
+"""
+Information about pagination in a connection.
+"""
+type PageInfo {
+  hasNextPage: Boolean!
+  hasPreviousPage: Boolean!
+  startCursor: String
+  endCursor: String
+}
+
+"""
+An edge in a bookmark connection.
+"""
+type BookmarkEdge {
+  node: Bookmark!
+  cursor: String!
+}
+
+"""
+A connection to a list of bookmarks supporting cursor-based pagination.
+"""
+type BookmarkConnection {
+  edges: [BookmarkEdge!]!
+  pageInfo: PageInfo!
+  totalCount: Int!
+}
+
+"""
+Input for creating a new folder.
+"""
+input CreateFolderInput {
+  name: String!
+}
+
+"""
+Input for creating a new bookmark.
+"""
+input CreateBookmarkInput {
+  title: String!
+  url: String!
+  folderId: ID!
+  tags: [String!]
+}
+
+"""
+Input for updating an existing bookmark.
+"""
+input UpdateBookmarkInput {
+  title: String
+  url: String
+  folderId: ID
+  tags: [String!]
+}
+
+type Query {
+  """
+  Returns all folders.
+  """
+  folders: [Folder!]!
+
+  """
+  Returns a single folder and its nested bookmarks by ID.
+  """
+  folder(id: ID!): Folder
+
+  """
+  Returns bookmarks with optional folder filtering, substring title search, and cursor-based pagination.
+  """
+  bookmarks(
+    folderId: ID
+    search: String
+    take: Int
+    cursor: String
+  ): BookmarkConnection!
+}
+
+type Mutation {
+  """
+  Creates a new folder with a valid non-empty name.
+  """
+  createFolder(input: CreateFolderInput!): Folder!
+
+  """
+  Creates a new bookmark in a specified folder.
+  """
+  createBookmark(input: CreateBookmarkInput!): Bookmark!
+
+  """
+  Updates an existing bookmark's title, URL, folder, or tags.
+  """
+  updateBookmark(id: ID!, input: UpdateBookmarkInput!): Bookmark!
+
+  """
+  Deletes an existing bookmark by ID.
+  """
+  deleteBookmark(id: ID!): Bookmark!
+
+  """
+  Moves an existing bookmark to a different target folder.
+  """
+  moveBookmark(id: ID!, folderId: ID!): Bookmark!
+}
